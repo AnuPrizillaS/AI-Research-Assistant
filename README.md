@@ -1,61 +1,90 @@
-# 🤖 AI Research Assistant
+# 🔍 AI Research Assistant
 
-### An Intelligent Multi-Agent Research System Powered by Generative AI
+### Your Intelligent Multi-Agent Research Companion
 
-AI Research Assistant is a Python-based application that automates the research process using multiple AI agents. It searches the web for relevant information, summarizes the collected results, and generates a structured research report that users can download as a PDF.
+An AI-powered research assistant that automates the research process using multiple specialized AI agents. It searches the web for relevant information, summarizes the findings, and generates a structured research report on any given topic.
 
-The application provides a simple and interactive interface built with Gradio.
+## 🚀 Live Application
 
----
+**Try the application here:**
 
-## 🚀 Features
+👉 [AI Research Assistant – Live Demo](https://ai-research-assistant-qwrbuh9yrxznrcrlxxwhch.streamlit.app/)
 
-- **Web Search Agent:** Searches the internet for relevant information based on the user's research topic.
-- **Summarization Agent:** Uses Google's Gemini API to analyze and summarize the collected information.
-- **Report Generation Agent:** Generates a structured research report with important sections and references.
-- **Interactive Interface:** Provides a user-friendly interface using Gradio.
-- **PDF Export:** Allows users to download the generated research report as a PDF.
-- **Source References:** Displays links to the sources used during research.
+The application is deployed using **Streamlit Community Cloud**.
 
----
+## 📌 Project Overview
+
+Researching a topic manually can be time-consuming because it involves searching multiple sources, collecting information, analyzing content, and preparing a report.
+
+The AI Research Assistant simplifies this process through a multi-agent architecture in which each AI agent performs a specific task.
+
+Users simply enter a research topic, and the system automatically:
+
+1. Searches the web for relevant information.
+2. Collects useful research results.
+3. Summarizes the collected information using AI.
+4. Generates a structured research report.
+5. Provides source links for further reference.
+6. Allows users to download the generated report.
+
+## ✨ Key Features
+
+- **Automated Web Search:** Retrieves relevant information from the web based on the user's research topic.
+- **AI-Powered Summarization:** Converts collected information into concise and meaningful summaries.
+- **Multi-Agent Architecture:** Uses three specialized agents to complete the research workflow.
+- **Research Report Generation:** Creates structured reports from the summarized information.
+- **Source References:** Displays links to the websites used during research.
+- **Report Download:** Allows users to download the generated research report.
+- **Interactive Web Interface:** Provides a simple and user-friendly interface built with Streamlit.
+- **Cloud Deployment:** Accessible online through a public Streamlit application link.
+
+## 🧠 Multi-Agent Architecture
+
+The project consists of three specialized AI agents:
+
+### 1. Web Search Agent
+- Searches the internet for relevant information.
+- Collects useful research results.
+- Identifies relevant source links.
+
+### 2. Summarization Agent
+- Processes the information collected by the Search Agent.
+- Uses Google's Gemini AI to generate concise summaries.
+- Extracts the important points from the research results.
+
+### 3. Report Generation Agent
+- Receives the summarized research information.
+- Organizes the findings into a structured format.
+- Generates the final research report.
+
+## 🔄 Workflow
+
+```mermaid
+flowchart TD
+    A[User Enters Research Topic] --> B[Web Search Agent]
+    B --> C[Collect Relevant Information]
+    C --> D[Summarization Agent]
+    D --> E[AI-Powered Summary]
+    E --> F[Report Generation Agent]
+    F --> G[Structured Research Report]
+    G --> H[Display Results in Streamlit]
+    H --> I[Download Report]
+    H --> J[View Source Links]
+```
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
+| Streamlit | Interactive web application |
 | Google Gemini API | AI-powered summarization and report generation |
-| DuckDuckGo Search | Web information retrieval |
-| Gradio | Interactive web interface |
-| ReportLab | PDF report generation |
+| DDGS | Web search functionality |
+| Gradio | Original web interface |
 | python-dotenv | Environment variable management |
-
----
-
-## 🧠 Multi-Agent Architecture
-
-The project follows a multi-agent workflow in which each agent performs a specific task.
-
-1. **Web Search Agent:** Collects relevant information from online sources.
-2. **Summarization Agent:** Processes the search results and creates a concise summary.
-3. **Report Generation Agent:** Converts the summary into a structured research report.
-4. **Gradio Interface:** Displays the results and provides PDF download functionality.
-
-### Workflow
-
-```mermaid
-flowchart TD
-    A[User enters research topic] --> B[Web Search Agent]
-    B --> C[Collect web results]
-    C --> D[Summarization Agent]
-    D --> E[Generate research summary]
-    E --> F[Report Generation Agent]
-    F --> G[Create structured report]
-    G --> H[Gradio Interface]
-    H --> I[Download PDF Report]
-```
-
----
+| ReportLab | PDF generation in the original application |
+| Git & GitHub | Version control and source code hosting |
+| Streamlit Community Cloud | Application deployment |
 
 ## 📂 Project Structure
 
@@ -69,107 +98,140 @@ AI-Research-Assistant/
 │   └── report_agent.py
 │
 ├── app.py
+├── streamlit_app.py
 ├── config.py
 ├── requirements.txt
-├── README.md
 ├── .env
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
----
+### File Description
+
+- `agents/search_agent.py` – Performs web searches and collects relevant information.
+- `agents/summarizer_agent.py` – Summarizes the collected research information using Gemini AI.
+- `agents/report_agent.py` – Generates a structured research report.
+- `app.py` – Original Gradio application.
+- `streamlit_app.py` – Streamlit application used for the live deployment.
+- `config.py` – Manages application configuration and API key access.
+- `requirements.txt` – Contains the Python dependencies required by the project.
+- `.env` – Stores the Gemini API key for local development.
+- `.gitignore` – Prevents sensitive and unnecessary files from being uploaded to GitHub.
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Visual Studio Code (recommended)
+- Google Gemini API key
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/AnuPrizillaS/AI-Research-Assistant.git
 ```
 
-### 2. Navigate to the project directory
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd AI-Research-Assistant
 ```
 
-### 3. Create a virtual environment
+### Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate the virtual environment
-
-For Windows PowerShell:
+Activate the virtual environment on Windows:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+venv\Scripts\activate
 ```
 
-### 5. Install the required dependencies
+### Step 4: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure the Gemini API key
+### Step 5: Configure the Gemini API Key
 
-Create a `.env` file in the project directory and add:
+Create a `.env` file in the root directory and add:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace `your_gemini_api_key` with your own Google Gemini API key.
+Replace `your_gemini_api_key` with your actual Gemini API key.
 
-**Important:** Never upload your `.env` file or API key to GitHub.
+**Important:** Never upload your API key or `.env` file to GitHub.
 
-### 7. Run the application
+### Step 6: Run the Application
+
+To launch the Streamlit application:
 
 ```bash
-python app.py
+streamlit run streamlit_app.py
 ```
 
-Open the following URL in your browser:
+The application will open in your browser, usually at:
 
 ```text
-http://127.0.0.1:7860
+http://localhost:8501
 ```
 
----
+## 🌐 Deployment
 
-## 💻 How to Use
+The application is deployed using **Streamlit Community Cloud**.
 
-1. Open the AI Research Assistant application.
-2. Enter a topic you want to research.
-3. Click **Generate Research Report**.
-4. Wait for the AI agents to complete their tasks.
-5. View the generated research summary and report.
-6. Explore the references and source links.
-7. Download the final research report as a PDF.
+- Source Code: [GitHub Repository](https://github.com/AnuPrizillaS/AI-Research-Assistant)
+- Live Application: [Open AI Research Assistant](https://ai-research-assistant-qwrbuh9yrxznrcrlxxwhch.streamlit.app/)
 
----
+The application uses Streamlit secrets to securely access the Gemini API key in the deployed environment.
+
+## 🔐 Security
+
+- API keys are stored in environment variables.
+- The `.env` file is excluded from version control.
+- Streamlit Cloud secrets are used for deployed application configuration.
+- Sensitive credentials should never be committed to the public repository.
 
 ## 🔮 Future Enhancements
 
-- Research history and saved reports.
-- Export reports in Word format.
-- Improved source verification and citation validation.
-- Support for multiple research topics.
-- Agent execution progress indicators.
-- Enhanced report customization.
+- Export research reports in PDF and DOCX formats.
+- Add citation generation and reference formatting.
+- Support multiple research topics and comparative analysis.
+- Add conversation history and saved research reports.
+- Integrate additional AI models.
+- Improve research accuracy through source verification.
+- Add multilingual research support.
 
----
+## 🎯 Learning Outcomes
 
-## 👩‍💻 Project Information
+Through this project, I explored:
 
-**Project Name:** AI Research Assistant
+- Generative AI and Large Language Models (LLMs).
+- Building applications using Google's Gemini API.
+- Multi-agent workflow design.
+- Web search integration.
+- AI-powered text summarization.
+- Automated report generation.
+- Python application development.
+- GitHub version control.
+- Deploying AI applications using Streamlit Community Cloud.
 
-**Project Category:** Generative AI and Multi-Agent Systems
+## 👩‍💻 Author
 
-**Repository:** [AI-Research-Assistant](https://github.com/AnuPrizillaS/AI-Research-Assistant)
+**Anu Prizilla S**
 
-**Developed using:** Python, Gemini API and Gradio
+GitHub: [AnuPrizillaS](https://github.com/AnuPrizillaS)
+
+Project Repository: [AI Research Assistant](https://github.com/AnuPrizillaS/AI-Research-Assistant)
 
 ---
 
