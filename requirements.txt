@@ -1,5 +1,4 @@
-gradio
+streamlit
 google-genai
 ddgs
 python-dotenv
-crewai
